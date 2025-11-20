@@ -1,0 +1,53 @@
+# Model configurations for multi-criteria recommendation system
+
+models:
+  weighted_sum:
+    name: "WeightedSum"
+    class: "WeightedSumRecommender"
+    description: "Simple weighted linear combination of criteria"
+  
+  topsis:
+    name: "TOPSIS"
+    class: "TOPSISRecommender"
+    description: "Technique for Order Preference by Similarity to Ideal Solution"
+  
+  vikor:
+    name: "VIKOR"
+    class: "VIKORRecommender"
+    description: "VlseKriterijumska Optimizacija I Kompromisno Resenje"
+  
+  utility_based:
+    name: "UtilityBased"
+    class: "UtilityBasedRecommender"
+    description: "Utility-based with customizable functions"
+    utility_functions:
+      price: "exponential"
+      quality: "linear"
+      brand: "linear"
+      convenience: "linear"
+  
+  utility_based_custom:
+    name: "UtilityBased-Custom"
+    class: "UtilityBasedRecommender"
+    description: "Custom utility functions for different criteria"
+    utility_functions:
+      price: "exponential"
+      quality: "logarithmic"
+      brand: "linear"
+      convenience: "exponential"
+
+evaluation:
+  k_values: [5, 10, 20]
+  metrics: ["precision", "recall", "ndcg", "coverage", "diversity", "novelty"]
+  
+data:
+  default_criteria: ["price", "quality", "brand", "convenience"]
+  n_users: 1000
+  n_items: 500
+  n_interactions: 10000
+  test_size: 0.2
+  
+demo:
+  default_top_k: 10
+  max_top_k: 20
+  default_model: "WeightedSum"
